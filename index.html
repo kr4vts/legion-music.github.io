@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>LEGION MUSIC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 40%, #8b1a4a 70%, #cc0000 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+            color: #f0f4ff;
+        }
+
+        .card {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(10, 18, 30, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 48px;
+            padding: 36px 28px 40px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .avatar-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 24px rgba(108, 140, 255, 0.3);
+            display: block;
+            margin: 0 auto 16px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .subhead {
+            font-size: 14px;
+            color: #b3c6e6;
+            margin-bottom: 28px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+            opacity: 0.9;
+        }
+
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 24px 0 28px;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            padding: 15px 20px;
+            border-radius: 60px;
+            text-decoration: none;
+            color: #f0f4ff;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            letter-spacing: 0.2px;
+        }
+
+        .link-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.02);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .link-item:active {
+            transform: scale(0.97);
+        }
+
+        .link-item.telegram:hover {
+            background: rgba(0, 136, 204, 0.25);
+            border-color: #0088cc;
+        }
+        .link-item.vk:hover {
+            background: rgba(70, 128, 194, 0.25);
+            border-color: #4680c2;
+        }
+        .link-item.instagram:hover {
+            background: rgba(225, 48, 108, 0.2);
+            border-color: #e1306c;
+        }
+        .link-item.youtube:hover {
+            background: rgba(255, 0, 0, 0.2);
+            border-color: #ff0000;
+        }
+        .link-item.boosty:hover {
+            background: rgba(255, 165, 0, 0.2);
+            border-color: #ffa500;
+        }
+        .link-item.soundcloud:hover {
+            background: rgba(255, 85, 0, 0.2);
+            border-color: #ff5500;
+        }
+
+        /* Блок для донатов - БЕЗ СМАЙЛИКОВ */
+        .donate-block {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .donate-label {
+            font-size: 13px;
+            color: #b3c6e6;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.6;
+            margin-bottom: 10px;
+        }
+
+        .donate-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 60px;
+            padding: 14px 20px;
+            margin-bottom: 6px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .donate-number:hover {
+            background: rgba(255, 215, 0, 0.15);
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+
+        .donate-number .number {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffd700;
+            letter-spacing: 1px;
+        }
+
+        .donate-number .copy-btn {
+            background: rgba(255, 215, 0, 0.15);
+            border: none;
+            color: #ffd700;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .donate-number .copy-btn:hover {
+            background: rgba(255, 215, 0, 0.3);
+            transform: scale(1.05);
+        }
+
+        .donate-number .copy-btn:active {
+            transform: scale(0.95);
+        }
+
+        .donate-name {
+            font-size: 14px;
+            color: #b3c6e6;
+            opacity: 0.7;
+            margin-top: 4px;
+        }
+
+        .donate-hint {
+            font-size: 12px;
+            color: #8b9dc7;
+            opacity: 0.5;
+            margin-top: 8px;
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #8b9dc7;
+            letter-spacing: 0.2px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 18px;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 28px 18px 32px;
+                border-radius: 32px;
+            }
+            .avatar-img {
+                width: 80px;
+                height: 80px;
+            }
+            h1 {
+                font-size: 20px;
+            }
+            .link-item {
+                padding: 13px 16px;
+                font-size: 14px;
+            }
+            .donate-number .number {
+                font-size: 17px;
+            }
+            .donate-number .copy-btn {
+                font-size: 12px;
+                padding: 5px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+
+        <!-- АВАТАР КАРТИНКОЙ -->
+        <img src="avatar.jpg" alt="avatar" class="avatar-img">
+
+        <h1>LEGION MUSIC</h1>
+        <div class="subhead">все ссылки здесь</div>
+
+        <div class="links-grid">
+
+            <a href="https://t.me/LEGION_MUSIC_NKZ_FOREVER" class="link-item telegram" target="_blank" rel="noopener noreferrer">
+                Telegram
+            </a>
+
+            <a href="https://vk.ru/LEGION_MUSIC_NKZ_FOREVER" class="link-item vk" target="_blank" rel="noopener noreferrer">
+                ВКонтакте
+            </a>
+
+            <a href="https://www.youtube.com/@LEGION_MUSIC_NKZ_FOREVER" class="link-item youtube" target="_blank" rel="noopener noreferrer">
+                YouTube
+            </a>
+
+            <a href="https://boosty.to/legion_music_nkz_forever" class="link-item boosty" target="_blank" rel="noopener noreferrer">
+                Boosty
+            </a>
+
+            <a href="https://www.instagram.com/legion_music_nkz_forever/" class="link-item instagram" target="_blank" rel="noopener noreferrer">
+                Instagram
+            </a>
+
+            <a href="https://soundcloud.com/legionmusicnkz" class="link-item soundcloud" target="_blank" rel="noopener noreferrer">
+                SoundCloud
+            </a>
+
+        </div>
+
+        <!-- ДОНАТЫ БЕЗ СМАЙЛИКОВ -->
+        <div class="donate-block">
+            <div class="donate-label">поддержать</div>
+            
+            <div class="donate-number">
+                <span class="number">8 906 979 21 31</span>
+                <button class="copy-btn" onclick="copyNumber()">копировать</button>
+            </div>
+            
+            <div class="donate-name">Сбербанк • Павел Ж.</div>
+            <div class="donate-hint">нажми на номер, чтобы скопировать</div>
+        </div>
+
+        <div class="footer-note">все ссылки активны</div>
+
+    </div>
+
+    <script>
+        function copyNumber() {
+            const number = '89069792131';
+            navigator.clipboard.writeText(number).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const originalText = btn.textContent;
+                btn.textContent = 'скопировано!';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                }, 2000);
+            }).catch(() => {
+                alert('Нажми на номер вручную: 8 906 979 21 31');
+            });
+        }
+
+        document.querySelector('.donate-number').addEventListener('click', function(e) {
+            if (e.target.tagName !== 'BUTTON') {
+                copyNumber();
+            }
+        });
+    </script>
+</body>
+</html>
